@@ -342,7 +342,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const blob=p=>'https://hnqklyeicazxfmcdvqds.supabase.co/storage/v1/object/public/trip-photos/'+encodeURIComponent(p);
 const PW=()=>localStorage.getItem('tripPw')||'';
 me=localStorage.getItem('tripMe')||'';
-const askWho=()=>openDlg('你是誰？',`<p>選一下，你寫的旅記和報平安會顯示你的名字。只存在這支手機。</p><select id="wWho">${['彧禮','爸爸','媽媽','家人'].map(n=>`<option ${n===me?'selected':''}>${n}</option>`).join('')}</select>`,()=>{me=$('wWho').value;localStorage.setItem('tripMe',me);drawAll()},'好');
+const askWho=()=>openDlg('你是誰？',`<p>選一下，你寫的旅記和報平安會顯示你的名字。只存在這支手機。</p><select id="wWho">${['彧禮','爸爸','媽媽','阿公','阿嬤','胖屁'].map(n=>`<option ${n===me?'selected':''}>${n}</option>`).join('')}</select>`,()=>{me=$('wWho').value;localStorage.setItem('tripMe',me);drawAll()},'好');
 const askPw=()=>{if($('dlg').open)return;openDlg('輸入家庭密碼',`<p>第一次用這支手機要輸入一次，之後會記住。密碼問爸媽。</p><input id="wPw" type="password" autocomplete="current-password" aria-label="家庭密碼">`,async()=>{const v=$('wPw').value.trim();const {data}=await SB.rpc('trip_ok',{pw:v});if(data){localStorage.setItem('tripPw',v);refresh();if(!me)setTimeout(askWho,300)}else{setSync('密碼不對，再試一次',true);setTimeout(askPw,300)}},'確定')};
 const setupPw=()=>openDlg('設定家庭密碼',`<p>第一次使用，請爸媽設定一組家庭密碼（至少 6 個字）。全家都用這組，之後把密碼告訴彧禮。</p><input id="wNew" type="password" autocomplete="new-password" aria-label="新的家庭密碼">`,async()=>{const v=$('wNew').value.trim();const {error}=await SB.rpc('trip_set_pw',{new_pw:v});if(error){setSync('設定失敗：'+error.message,true);return}localStorage.setItem('tripPw',v);refresh();if(!me)setTimeout(askWho,300)},'設定');
 S.sos=[];
