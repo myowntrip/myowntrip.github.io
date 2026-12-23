@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#d8342a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="彧禮獨旅">
 <title>Benjamin 的 18 歲獨旅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -160,6 +163,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
   <h2>他現在在哪</h2>
   <div class="card safe" id="lastCheck"><span class="mute">還沒有人報平安</span></div>
   <div id="sosAlert"></div>
+  <div class="card" id="pushCard"><b>手機通知</b> <span class="mute" id="pushState">檢查中…</span><div class="row" style="margin-top:8px"><button type="button" class="pri" id="pushOn">開啟通知</button><button type="button" class="ib" id="pushTest">傳測試通知</button></div><p class="mute" id="pushHelp"></p></div>
   <div class="row"><button class="pri" id="checkBtn">我到了・報平安</button><button class="sos" id="sosBtn" type="button">危險求救</button></div>
   <p class="mute">報平安會自動帶入你現在的位置（手機第一次會問要不要允許）。遇到危險按紅色「危險求救」，會記下位置通知家人，並幫你撥當地緊急電話。全天候定位請用手機的位置分享（見「安全緊急」）。</p>
   <h2>今天的行程</h2>
@@ -446,6 +450,30 @@ $('checkBtn').addEventListener('click',()=>{const k=DAYS.some(d=>d.key===today)?
  window._pos=null;$('cGeo').textContent='正在取得你的位置…';getPos().then(p=>{window._pos=p;const g=$('cGeo');if(g)g.textContent=p?`已取得位置（誤差約 ${Math.round(p.acc)} 公尺），送出後家人看得到地圖`:'沒有取得位置（可能沒允許），一樣可以送出'})});
 
 const sub=(name,key,after)=>db.collection(name).onSnapshot(snap=>{S[key]=snap.docs.map(d=>({id:d.id,...d.data()}));if(after)after();drawAll()});
+
+/* ---------- push ---------- */
+const FN='https://hnqklyeicazxfmcdvqds.supabase.co/functions/v1/trip-push';
+const fnCall=async b=>{const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return r.json()};
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let swReg=null;
+const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const pushUI=async()=>{const st=$('pushState'),help=$('pushHelp'),on=$('pushOn'),te=$('pushTest');te.style.display='none';
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)){on.style.display='none';
+  help.innerHTML=isIOS&&!standalone?'iPhone 要先把這頁加到主畫面才能收通知：Safari 下方按「分享」→「加入主畫面」，再從主畫面的圖示打開，回到這裡按「開啟通知」。（需要 iOS 16.4 以上）':'這個瀏覽器不支援通知，請改用 Chrome（Android）或 Safari 加到主畫面（iPhone）。';st.textContent='還不能開';return}
+ const sub=swReg&&await swReg.pushManager.getSubscription();
+ if(sub&&Notification.permission==='granted'){st.textContent='已開啟，'+(me||'')+'會收到報平安和求救通知';on.textContent='重新開啟';te.style.display='';help.textContent=''}
+ else if(Notification.permission==='denied'){st.textContent='被封鎖了';help.textContent='手機設定裡把這個網頁（或主畫面 App）的通知改成允許，再按「開啟通知」。'}
+ else{st.textContent='還沒開';help.textContent='開啟後，彧禮報平安或按危險求救時，這支手機會跳出通知（自己按的不會通知自己）。'}};
+$('pushOn').addEventListener('click',async()=>{if(!PW()){askPw();return}if(!me){askWho();return}
+ try{const perm=await Notification.requestPermission();if(perm!=='granted'){pushUI();return}
+  const {key}=await fnCall({action:'vapid'});let sub=await swReg.pushManager.getSubscription();
+  if(!sub)sub=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(key)});
+  const r=await fnCall({action:'sub',pw:PW(),who:me,sub:sub.toJSON(),ua:navigator.userAgent});
+  if(!r.ok)throw new Error(r.error);setSync('通知已開啟');localStorage.setItem('tripPushWho',me)}catch(e){setSync('開啟通知失敗：'+(e.message||e),true)}pushUI()});
+$('pushTest').addEventListener('click',async()=>{const sub=await swReg.pushManager.getSubscription();if(!sub)return;const r=await fnCall({action:'test',pw:PW(),endpoint:sub.endpoint});setSync(r.ok&&r.sent?'測試通知已送出，幾秒內會跳出來':'測試通知沒送到：'+(r.error||JSON.stringify(r.detail||'')),!(r.ok&&r.sent))});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(async r=>{swReg=r;await navigator.serviceWorker.ready;swReg=await navigator.serviceWorker.ready;pushUI();
+ const sub=await swReg.pushManager.getSubscription();if(sub&&me&&PW()&&localStorage.getItem('tripPushWho')!==me){fnCall({action:'sub',pw:PW(),who:me,sub:sub.toJSON(),ua:navigator.userAgent}).then(()=>localStorage.setItem('tripPushWho',me))}}).catch(()=>pushUI())}else pushUI();
 /* ---------- db (Supabase) ---------- */
 const SB=supabase.createClient('https://hnqklyeicazxfmcdvqds.supabase.co','sb_publishable_0Af1rS_PX0ogGzfEOt0mcA_W_RvQ217');
 const listeners={};
