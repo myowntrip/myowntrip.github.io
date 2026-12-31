@@ -383,6 +383,7 @@ details.more[open] summary::after{transform:rotate(-135deg)}
 #flights .card>.tag{margin:12px 0 0 14px}#flights .card>b{margin:12px 14px 0 0}
 #flights .flight,#flights .card>p{grid-column:1/-1}
 #flights .flight{border-top:3px dashed #8893c2}
+.tag.sea{background:#2a63c9}details.more summary{color:#2a63c9}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
