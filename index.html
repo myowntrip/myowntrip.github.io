@@ -342,13 +342,11 @@ section ol{color:inherit}
 .holo h3,.card h3,.nextc h3{font-family:"Noto Sans TC",sans-serif;font-weight:900;-webkit-text-stroke:0;letter-spacing:0}
 .holo h3{font-size:20px}
 /* holo: depth at rest — sleeve edge behind the card */
-.holo::before{content:"";position:absolute;inset:-7px;border-radius:22px;z-index:-1;transform:translate(7px,9px);
- background:linear-gradient(150deg,#2c3c86,#18225a);box-shadow:0 0 0 2px var(--edge),0 18px 26px -12px rgba(0,0,0,.8)}
+.holo,.holo.live{box-shadow:0 0 0 2px var(--edge),0 4px 0 2px var(--edge),8px 11px 0 0 #2b3a82,8px 11px 0 2px var(--edge),0 26px 34px -14px rgba(0,0,0,.85)}
 .holo{margin-right:8px!important;margin-bottom:12px!important}
 .holo::after{opacity:.18}
 .holo.top::after{opacity:.45}
 .holo.live::after{opacity:.7}
-.holo.nope::before{opacity:.5}
 /* hotel type band */
 .stayc .band{margin:0 0 10px;padding:8px 12px;border-radius:12px;border:3px solid var(--edge);background:linear-gradient(var(--c),var(--c-lo));color:#fff;font-family:var(--disp);font-size:19px;line-height:1.2;-webkit-text-stroke:3px var(--edge);paint-order:stroke fill}
 .stayc .band small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:12px;-webkit-text-stroke:0;opacity:.95}
