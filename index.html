@@ -376,6 +376,13 @@ details.more[open] summary::after{transform:rotate(-135deg)}
 #flights .flight{margin:10px 0 0;padding:12px 16px;border-top:2px dashed #b9c3e6;background:var(--face)}
 #flights .flight b{font-family:var(--disp);font-weight:400;color:var(--navy);font-size:28px}
 #flights .card>p{margin:0;padding:10px 16px 14px;background:var(--face-2)}
+.nxt{margin-right:4px}
+.stayc .pic img{aspect-ratio:2/1}
+.stayc .band{font-size:17px;padding:6px 12px}
+#flights .card{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px}
+#flights .card>.tag{margin:12px 0 0 14px}#flights .card>b{margin:12px 14px 0 0}
+#flights .flight,#flights .card>p{grid-column:1/-1}
+#flights .flight{border-top:3px dashed #8893c2}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
@@ -602,7 +609,7 @@ const infoHTML=(n,top)=>{const d=INFO[n];if(!d)return{pic:'',body:''};
  return{pic,body:st+rates+scH+ex+(d.sc?'':pc)+(d.nt?`<p class="mute">${esc(d.nt)}</p>`:'')}};
 /* ---------- static render ---------- */
 $('flights').innerHTML=FLIGHTS.map(f=>`<div class="card"><span class="tag">${f.d}</span> <b>${f.a}</b><div class="flight"><div><b>${f.t1}</b><div class="mute">${f.p1}</div></div><div aria-hidden="true">→</div><div class="r"><b>${f.t2}</b><div class="mute">${f.p2}</div></div></div><p class="mute">${f.n}</p></div>`).join('');
-$('hotels').innerHTML=HOTELS.map(h=>`<h2 class="city ${cc(h.c)}">${h.c}</h2><div class="grid ${cc(h.c)}">${h.list.map(x=>`<div class="card holo stayc ${x[3]==='首選'?'top':x[3]==='不推薦'?'nope':''}"><div class="band">${esc((INFO[x[0]]||{}).area||h.c)}<small>${esc(h.c)}住宿</small></div>${infoHTML(x[0],1).pic}<div>${x[3]==='首選'?'<span class="tag ok">首選</span> ':x[3]==='不推薦'?'<span class="tag no">不推薦</span> ':x[3]?'<span class="tag">備選</span> ':''}</div><h3>${x[0]}</h3><p class="mute">${x[1]}</p><p class="price">${x[2]}</p>${infoHTML(x[0]).body}<div class="links"><a class="btn" href="${mapLink(x[0])}" target="_blank" rel="noopener">Google 地圖</a><button type="button" class="pri" data-act="pick" data-city="${h.c}" data-name="${esc(x[0])}">選這間</button></div></div>`).join('')}</div>`).join('');
+$('hotels').innerHTML=HOTELS.map(h=>`<h2 class="city ${cc(h.c)}">${h.c}</h2><div class="grid ${cc(h.c)}">${h.list.map(x=>`<div class="card holo stayc ${x[3]==='首選'?'top':x[3]==='不推薦'?'nope':''}"><div class="band">${esc((INFO[x[0]]||{}).area||h.c)}</div>${infoHTML(x[0],1).pic}<div>${x[3]==='首選'?'<span class="tag ok">首選</span> ':x[3]==='不推薦'?'<span class="tag no">不推薦</span> ':x[3]?'<span class="tag">備選</span> ':''}</div><h3>${x[0]}</h3><p class="mute">${x[1]}</p><p class="price">${x[2]}</p>${infoHTML(x[0]).body}<div class="links"><a class="btn" href="${mapLink(x[0])}" target="_blank" rel="noopener">Google 地圖</a><button type="button" class="pri" data-act="pick" data-city="${h.c}" data-name="${esc(x[0])}">選這間</button></div></div>`).join('')}</div>`).join('');
 $('foods').innerHTML=FOODS.map(h=>`<h2 class="city ${cc(h.c)}">${h.c}</h2><div class="grid ${cc(h.c)}">${h.list.map(x=>`<div class="card holo food"><div class="band">${x[1].split(' · ')[0]}<small>${x[1].split(' · ')[1]||''}</small></div>${infoHTML(x[0]).pic}<h3>${x[0]}</h3><p class="price">${x[2]}</p>${infoHTML(x[0]).body}<p>${x[3]}</p><p class="mute">來源：${x[4]}（2026/12 查）</p><div class="links"><a class="btn pri" href="${picLink(x[0],h.c)}" target="_blank" rel="noopener">看更多照片</a><a class="btn" href="${mapLink(x[0])}" target="_blank" rel="noopener">Google 地圖</a></div><div class="ph" data-shop="${esc(x[0])}"></div><label class="btn up">＋ 上傳我拍的照片<input type="file" accept="image/*" data-shop="${esc(x[0])}" hidden></label></div>`).join('')}</div>`).join('');
 $('moves').innerHTML=MOVES.map(m=>`<div class="card"><h3>${m.h}</h3><p class="mute">${m.s}</p><ol>${m.l.map(x=>`<li>${x}</li>`).join('')}</ol><p class="price">${m.m}</p>${m.w?`<p class="warn">${m.w}</p>`:''}</div>`).join('');
 $('sos').innerHTML=SOS.map(s=>`<div class="card"><h3>${s.h}</h3>${s.l.map(x=>`<p><span class="mute">${x[0]}</span><br><b style="font-size:22px">${x[1]}</b></p>`).join('')}</div>`).join('');
@@ -642,7 +649,7 @@ const drawPlan=()=>{drawDays();const d=DAYS.find(x=>x.key===day);const list=item
 const drawNext=()=>{const k=DAYS.some(d=>d.key===today)?today:DAYS[0].key;const d=DAYS.find(x=>x.key===k);const list=itemsOf(k).filter(i=>!i.done);const nx=list.find(i=>/^\d/.test(i.time||''))||list[0];
  const city=d.city.includes('→')?d.city.split('→')[1]:d.city;const bk=(S.settings.booked||{})[city];const top=(HOTELS.find(h=>h.c===city)||{list:[]}).list.find(x=>x[3]==='首選');
  const hn=bk||(top?top[0]:'');$('nextBox').className=cc(city);
- $('nextBox').innerHTML=`<div class="card nextc">${nx?`<div class="nx"><span class="nxk">下一站</span><b class="nxt">${esc(nx.time||'')}</b><h3>${esc(nx.title)}</h3></div>`:`<div class="nx"><span class="nxk">下一站</span><h3>今天的行程都完成了</h3></div>`}
+ $('nextBox').innerHTML=`<div class="card nextc">${nx?`<div class="nx"><h3><span class="nxt">下一站 ${esc(nx.time||'')}</span> ${esc(nx.title)}</h3></div>`:`<div class="nx"><h3><span class="nxt">下一站</span> 今天的行程都完成了</h3></div>`}
  <div class="tonight"><span class="nxk">今晚住</span><div><b>${esc(hn||'還沒決定')}</b>${bk?'':top?'<small>（首選，還沒填已訂）</small>':''}</div>${hn?`<a class="btn" href="${mapLink(bk||top[0])}" target="_blank" rel="noopener">地圖</a>`:''}</div></div>`};
 const drawToday=()=>{const k=DAYS.some(d=>d.key===today)?today:DAYS[0].key;const d=DAYS.find(x=>x.key===k);const list=itemsOf(k);$('todayBox').className=cc(d.city);$('todayBox').innerHTML=`<div class="card"><h3>${k===today?'今天':'出發第一天'}：${d.label}（${d.wd}）${d.city}</h3>${list.length?list.map(itemHTML).join(''):'<p class="mute">沒有行程</p>'}${recBox(k)}</div>`};
 const drawChecks=()=>{const c=[...S.ck].sort((a,b)=>b.ts-a.ts);const last=c[0];
