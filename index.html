@@ -324,6 +324,60 @@ section ol{color:inherit}
 
 @media(prefers-reduced-motion:reduce){.isl{animation:none}.holo,.holo.live{transform:none;transition:none}button,.btn{transition:none}}
 
+
+/* ===== review fixes ===== */
+:root{--lift:0 12px 26px -12px rgba(2,5,28,.8),0 2px 6px -2px rgba(2,5,28,.4);--lift-sm:0 8px 16px -8px rgba(2,5,28,.7)}
+.acthelp{font-size:13px}
+/* next stop */
+.nextc{padding:0;overflow:hidden;background:var(--face)}
+.nextc .nx{padding:14px 16px 12px;background:linear-gradient(var(--c,var(--sky)),var(--c-lo,#1d4fa0));color:#fff}
+.nextc .nx h3{color:#fff;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:21px;-webkit-text-stroke:0;margin-top:2px}
+.nxk{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--navy);background:var(--yel);border:2px solid var(--edge);border-radius:99px;padding:0 9px;margin-right:6px}
+.nxt{font-family:var(--disp);font-weight:400;font-size:20px;color:var(--yel);-webkit-text-stroke:3px var(--edge);paint-order:stroke fill}
+.tonight{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 16px;color:var(--ink)}
+.tonight .nxk{background:var(--face-2)}
+.tonight b{display:block;line-height:1.3}.tonight small{color:var(--mute);font-size:12px}
+.tonight .btn{min-height:40px;padding:0 12px}
+/* card titles: chunky */
+.holo h3,.card h3,.nextc h3{font-family:"Noto Sans TC",sans-serif;font-weight:900;-webkit-text-stroke:0;letter-spacing:0}
+.holo h3{font-size:20px}
+/* holo: depth at rest — sleeve edge behind the card */
+.holo::before{content:"";position:absolute;inset:-7px;border-radius:22px;z-index:-1;transform:translate(7px,9px);
+ background:linear-gradient(150deg,#2c3c86,#18225a);box-shadow:0 0 0 2px var(--edge),0 18px 26px -12px rgba(0,0,0,.8)}
+.holo{margin-right:8px!important;margin-bottom:12px!important}
+.holo::after{opacity:.18}
+.holo.top::after{opacity:.45}
+.holo.live::after{opacity:.7}
+.holo.nope::before{opacity:.5}
+/* hotel type band */
+.stayc .band{margin:0 0 10px;padding:8px 12px;border-radius:12px;border:3px solid var(--edge);background:linear-gradient(var(--c),var(--c-lo));color:#fff;font-family:var(--disp);font-size:19px;line-height:1.2;-webkit-text-stroke:3px var(--edge);paint-order:stroke fill}
+.stayc .band small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:12px;-webkit-text-stroke:0;opacity:.95}
+.stayc .pic img{aspect-ratio:16/9}
+/* stats as attribute rows on the face */
+.sc{background:none;padding:0;gap:0;margin:8px 0 4px;border-top:2px solid var(--line)}
+.scr{grid-template-columns:2.8em 1fr auto;padding:6px 2px;border-bottom:2px solid var(--line)}
+.sn{font-family:var(--disp);font-size:20px;color:var(--navy);min-width:1ch;text-align:right}
+.ca{background:none;padding:6px 2px;border-radius:0;border-bottom:2px solid var(--line);margin:0 0 6px;font-size:14px}
+.ca b{display:inline;color:#b3410e;margin-right:6px}
+details.more{margin:4px 0 2px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--sky);padding:8px 0;list-style:none;display:flex;align-items:center;gap:6px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"";width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+details.more[open] summary::after{transform:rotate(-135deg)}
+.wy{margin:4px 0;font-size:14px;color:var(--ink)}.wy b{color:var(--navy);margin-right:6px}
+/* itinerary items: collected stamp + city band */
+#todayBox .card{padding:0;overflow:hidden}
+#todayBox .card>h3{padding:12px 16px;background:linear-gradient(var(--c,var(--sky)),var(--c-lo,#1d4fa0));color:#fff;font-size:17px}
+#todayBox .card>.item,#todayBox .card>.recs,#todayBox .card>p{margin-inline:14px}
+.item{position:relative}
+.item.done::after{content:"已收集";position:absolute;right:52px;top:8px;transform:rotate(-10deg);font-family:var(--disp);font-size:15px;color:var(--c-lo,var(--red));border:3px solid currentColor;border-radius:10px;padding:0 8px;opacity:.85;pointer-events:none}
+/* flights as tickets */
+#flights .card{padding:0;overflow:hidden}
+#flights .card>.tag{margin:12px 0 0 14px}
+#flights .card>b{display:inline-block;margin:12px 14px 0 4px}
+#flights .flight{margin:10px 0 0;padding:12px 16px;border-top:2px dashed #b9c3e6;background:var(--face)}
+#flights .flight b{font-family:var(--disp);font-weight:400;color:var(--navy);font-size:28px}
+#flights .card>p{margin:0;padding:10px 16px 14px;background:var(--face-2)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
@@ -380,7 +434,8 @@ section ol{color:inherit}
 
  <section id="home">
   <div class="acts"><button class="pri" id="checkBtn">我到了・報平安</button><button class="sos" id="sosBtn" type="button">危險求救</button></div>
-  <p class="mute acthelp">報平安會自動帶入你現在的位置（手機第一次會問要不要允許）。遇到危險按紅色「危險求救」，會記下位置通知家人，並幫你撥當地緊急電話。全天候定位請用手機的位置分享（見「安全緊急」）。</p>
+  <p class="mute acthelp">報平安會附上你的位置；求救會通知家人並幫你撥當地緊急電話。</p>
+  <div id="nextBox"></div>
   <h2>今天的行程</h2>
   <div id="todayBox"></div>
   <h2>他現在在哪</h2>
@@ -544,12 +599,12 @@ const infoHTML=(n,top)=>{const d=INFO[n];if(!d)return{pic:'',body:''};
  const pc=(d.g||d.b)?`<ul class="pc">${d.g?`<li class="good"><b>大家說好</b>${esc(d.g)}</li>`:''}${d.b?`<li class="bad"><b>要注意</b>${esc(d.b)}</li>`:''}</ul>`:'';
  const st=d.st==='closed'?`<p class="warn">${ic('warn')} 查到已歇業或搬遷，先不要去</p>`:'';
  const SL={env:'環境',transport:'交通',safety:'安全',reviews:'評價'};
- const scH=d.sc?`<div class="sc">${Object.keys(SL).map(k=>`<div class="scr"><b>${SL[k]}</b><span class="pips" aria-label="${d.sc[k]} 分（滿分 5）">${[1,2,3,4,5].map(i=>`<i class="${i<=d.sc[k]?'on':''}"></i>`).join('')}</span><small>${esc(d.why[k]||'')}</small></div>`).join('')}</div>`:'';
- const ex=d.sc?`${d.rs?`<p class="why"><b>為什麼這樣排</b>${esc(d.rs)}</p>`:''}${d.ca?`<p class="ca"><b>要注意</b>${esc(d.ca)}</p>`:''}${d.rt?`<p class="mute ln">${ic('train')}${esc(d.rt)}</p>`:''}${d.pf?`<p class="mute ln">${ic('coin')}${esc(d.pf)}</p>`:''}`:'';
+ const scH=d.sc?`<div class="sc">${Object.keys(SL).map(k=>`<div class="scr"><b>${SL[k]}</b><span class="pips" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=d.sc[k]?'on':''}"></i>`).join('')}</span><span class="sn" aria-label="${d.sc[k]} 分，滿分 5">${d.sc[k]}</span></div>`).join('')}</div>`:'';
+ const ex=d.sc?`${d.ca?`<p class="ca"><b>要注意</b>${esc(d.ca)}</p>`:''}<details class="more"><summary>看評分理由、交通和價格</summary>${Object.keys(SL).map(k=>d.why[k]?`<p class="wy"><b>${SL[k]}</b>${esc(d.why[k])}</p>`:'').join('')}${d.rs?`<p class="wy"><b>為什麼這樣排</b>${esc(d.rs)}</p>`:''}${d.rt?`<p class="mute ln">${ic('train')}${esc(d.rt)}</p>`:''}${d.pf?`<p class="mute ln">${ic('coin')}${esc(d.pf)}</p>`:''}</details>`:'';
  return{pic,body:st+rates+scH+ex+(d.sc?'':pc)+(d.nt?`<p class="mute">${esc(d.nt)}</p>`:'')}};
 /* ---------- static render ---------- */
 $('flights').innerHTML=FLIGHTS.map(f=>`<div class="card"><span class="tag">${f.d}</span> <b>${f.a}</b><div class="flight"><div><b>${f.t1}</b><div class="mute">${f.p1}</div></div><div aria-hidden="true">→</div><div class="r"><b>${f.t2}</b><div class="mute">${f.p2}</div></div></div><p class="mute">${f.n}</p></div>`).join('');
-$('hotels').innerHTML=HOTELS.map(h=>`<h2 class="city ${cc(h.c)}">${h.c}</h2><div class="grid ${cc(h.c)}">${h.list.map(x=>`<div class="card holo stayc ${x[3]==='首選'?'top':x[3]==='不推薦'?'nope':''}">${infoHTML(x[0],1).pic}<div>${x[3]==='首選'?'<span class="tag ok">首選</span> ':x[3]==='不推薦'?'<span class="tag no">不推薦</span> ':x[3]?'<span class="tag">備選</span> ':''}</div><h3>${x[0]}</h3><p class="mute">${x[1]}</p><p class="price">${x[2]}</p>${infoHTML(x[0]).body}<div class="links"><a class="btn" href="${mapLink(x[0])}" target="_blank" rel="noopener">Google 地圖</a><button type="button" class="pri" data-act="pick" data-city="${h.c}" data-name="${esc(x[0])}">選這間</button></div></div>`).join('')}</div>`).join('');
+$('hotels').innerHTML=HOTELS.map(h=>`<h2 class="city ${cc(h.c)}">${h.c}</h2><div class="grid ${cc(h.c)}">${h.list.map(x=>`<div class="card holo stayc ${x[3]==='首選'?'top':x[3]==='不推薦'?'nope':''}"><div class="band">${esc((INFO[x[0]]||{}).area||h.c)}<small>${esc(h.c)}住宿</small></div>${infoHTML(x[0],1).pic}<div>${x[3]==='首選'?'<span class="tag ok">首選</span> ':x[3]==='不推薦'?'<span class="tag no">不推薦</span> ':x[3]?'<span class="tag">備選</span> ':''}</div><h3>${x[0]}</h3><p class="mute">${x[1]}</p><p class="price">${x[2]}</p>${infoHTML(x[0]).body}<div class="links"><a class="btn" href="${mapLink(x[0])}" target="_blank" rel="noopener">Google 地圖</a><button type="button" class="pri" data-act="pick" data-city="${h.c}" data-name="${esc(x[0])}">選這間</button></div></div>`).join('')}</div>`).join('');
 $('foods').innerHTML=FOODS.map(h=>`<h2 class="city ${cc(h.c)}">${h.c}</h2><div class="grid ${cc(h.c)}">${h.list.map(x=>`<div class="card holo food"><div class="band">${x[1].split(' · ')[0]}<small>${x[1].split(' · ')[1]||''}</small></div>${infoHTML(x[0]).pic}<h3>${x[0]}</h3><p class="price">${x[2]}</p>${infoHTML(x[0]).body}<p>${x[3]}</p><p class="mute">來源：${x[4]}（2026/12 查）</p><div class="links"><a class="btn pri" href="${picLink(x[0],h.c)}" target="_blank" rel="noopener">看更多照片</a><a class="btn" href="${mapLink(x[0])}" target="_blank" rel="noopener">Google 地圖</a></div><div class="ph" data-shop="${esc(x[0])}"></div><label class="btn up">＋ 上傳我拍的照片<input type="file" accept="image/*" data-shop="${esc(x[0])}" hidden></label></div>`).join('')}</div>`).join('');
 $('moves').innerHTML=MOVES.map(m=>`<div class="card"><h3>${m.h}</h3><p class="mute">${m.s}</p><ol>${m.l.map(x=>`<li>${x}</li>`).join('')}</ol><p class="price">${m.m}</p>${m.w?`<p class="warn">${m.w}</p>`:''}</div>`).join('');
 $('sos').innerHTML=SOS.map(s=>`<div class="card"><h3>${s.h}</h3>${s.l.map(x=>`<p><span class="mute">${x[0]}</span><br><b style="font-size:22px">${x[1]}</b></p>`).join('')}</div>`).join('');
@@ -586,6 +641,11 @@ const hotelLine=c=>{const b=(S.settings.booked||{})[c];return b?`<div class="hot
 const itemsOf=k=>S.items.filter(i=>i.date===k).sort((a,b)=>(a.order??0)-(b.order??0));
 const itemHTML=i=>`<div class="item ${i.done?'done':''}" data-id="${esc(i.id)}"><input type="checkbox" ${i.done?'checked':''} aria-label="完成" data-act="tick"><div><div class="t"><span class="time">${esc(i.time)}</span>${esc(i.title)}</div><div class="mute">${esc(i.note)}</div>${i.hotel?hotelLine(i.hotel):''}</div><div><button class="ib" data-act="edit" type="button">改</button></div></div>`;
 const drawPlan=()=>{drawDays();const d=DAYS.find(x=>x.key===day);const list=itemsOf(day);$('dayItems').className=cc(d.city);$('dayItems').innerHTML=`<div class="dayhead"><b>${d.label}（${d.wd}）</b><span>${d.city}</span></div>`+(list.length?list.map(itemHTML).join(''):'<p class="mute">這天還沒有行程。</p>')+recBox(day)};
+const drawNext=()=>{const k=DAYS.some(d=>d.key===today)?today:DAYS[0].key;const d=DAYS.find(x=>x.key===k);const list=itemsOf(k).filter(i=>!i.done);const nx=list.find(i=>/^\d/.test(i.time||''))||list[0];
+ const city=d.city.includes('→')?d.city.split('→')[1]:d.city;const bk=(S.settings.booked||{})[city];const top=(HOTELS.find(h=>h.c===city)||{list:[]}).list.find(x=>x[3]==='首選');
+ const hn=bk||(top?top[0]:'');$('nextBox').className=cc(city);
+ $('nextBox').innerHTML=`<div class="card nextc">${nx?`<div class="nx"><span class="nxk">下一站</span><b class="nxt">${esc(nx.time||'')}</b><h3>${esc(nx.title)}</h3></div>`:`<div class="nx"><span class="nxk">下一站</span><h3>今天的行程都完成了</h3></div>`}
+ <div class="tonight"><span class="nxk">今晚住</span><div><b>${esc(hn||'還沒決定')}</b>${bk?'':top?'<small>（首選，還沒填已訂）</small>':''}</div>${hn?`<a class="btn" href="${mapLink(bk||top[0])}" target="_blank" rel="noopener">地圖</a>`:''}</div></div>`};
 const drawToday=()=>{const k=DAYS.some(d=>d.key===today)?today:DAYS[0].key;const d=DAYS.find(x=>x.key===k);const list=itemsOf(k);$('todayBox').className=cc(d.city);$('todayBox').innerHTML=`<div class="card"><h3>${k===today?'今天':'出發第一天'}：${d.label}（${d.wd}）${d.city}</h3>${list.length?list.map(itemHTML).join(''):'<p class="mute">沒有行程</p>'}${recBox(k)}</div>`};
 const drawChecks=()=>{const c=[...S.ck].sort((a,b)=>b.ts-a.ts);const last=c[0];
  $('lastCheck').innerHTML=last?`<span class="tag ok">最後報平安 · ${ago(last.ts)}</span><div class="big">${esc(last.place)}</div><div class="mute">${fmtT(last.ts)}（台灣時間）${nm(last.by)?' · '+esc(nm(last.by)):''}</div>${last.note?`<p>${esc(last.note)}</p>`:''}<p>${/^https:\/\//.test(last.url||'')?`<a href="${esc(last.url)}" target="_blank" rel="noopener">打開他報平安時的位置</a> · `:''}<a href="${mapLink(last.place)}" target="_blank" rel="noopener">在 Google 地圖找這個地點</a></p>`:'<span class="mute">還沒有人報平安</span>';
@@ -615,7 +675,7 @@ const upJ=async inp=>{const fs=[...inp.files];inp.value='';if(!fs.length)return;
  $('jAdd').disabled=true;
  for(let i=0;i<fs.length;i++){setSync(`照片上傳中…（${i+1}/${fs.length}）`);try{const b=await shrink(fs[i]);const r=await assets.upload(b,{type:b.type||'image/jpeg'});jPend.push(r.id);drawJP()}catch(e){setSync('照片上傳失敗：'+(e.message||e.code||e),true)}}
  $('jAdd').disabled=false;setSync('照片已加好，寫完按「發表」')};
-const drawAll=()=>{drawPhotos();drawPlan();drawToday();drawChecks();drawMoney();drawJ();if(!document.activeElement?.dataset?.city)drawBooked()};
+const drawAll=()=>{drawPhotos();drawPlan();drawToday();drawNext();drawChecks();drawMoney();drawJ();if(!document.activeElement?.dataset?.city)drawBooked()};
 drawAll();
 
 const setSync=(t,bad)=>{$('sync').textContent=t;$('sync').style.color=bad?'var(--red)':''};
@@ -729,7 +789,7 @@ assets={upload:async b=>{const path=uid()+'.jpg';const {error}=await stClient().
  sub('journal','j',drawJ);
  sub('checkins','ck',drawChecks);
  sub('sos','sos',drawSos);
- db.collection('settings').onSnapshot(snap=>{const m=snap.docs.find(d=>d.id==='main');S.settings=m?{...m.data()}:{};drawMoney();drawPlan();drawToday();if(!document.activeElement?.dataset?.city)drawBooked()});
+ db.collection('settings').onSnapshot(snap=>{const m=snap.docs.find(d=>d.id==='main');S.settings=m?{...m.data()}:{};drawMoney();drawPlan();drawToday();drawNext();if(!document.activeElement?.dataset?.city)drawBooked()});
  chan=SB.channel('trip-bn-7f3k9q2x',{config:{broadcast:{self:false}}}).on('broadcast',{event:'chg'},()=>refresh()).subscribe();
  if(PW())await refresh();
  setInterval(refresh,60000);
